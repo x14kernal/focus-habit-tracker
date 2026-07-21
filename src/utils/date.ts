@@ -1,8 +1,14 @@
 export function getTodayDate() {
-  const today = new Date();
+  return formatDate(new Date());
+}
 
-  return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(
-    2,
-    '0'
-  )}-${String(today.getDate()).padStart(2, '0')}`;
+export function getPreviousDay(date: string) {
+  const d = new Date(date);
+  d.setDate(d.getDate() - 1);
+  return formatDate(d);
+}
+
+// to format date into YYYY-MM-DD format
+export function formatDate(date: Date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
