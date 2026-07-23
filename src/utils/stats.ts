@@ -1,12 +1,14 @@
 import type { Habit } from '../types/habit';
 import { getPreviousDay, getTodayDate } from './date';
 
-type StatItem = {
+export type StatItem = {
   date: string;
   count: number;
+  percentage: number;
 };
 
 export function getLast7DaysStats(habits: Habit[]): StatItem[] {
+  const habitsCount = habits.length;
   const last7Dates = getLast7Days(getTodayDate());
   const last7DatesSet = new Set(last7Dates);
   const stats: StatItem[] = [];
@@ -20,9 +22,11 @@ export function getLast7DaysStats(habits: Habit[]): StatItem[] {
     });
   });
 
-  last7Dates.forEach((date) =>
-    stats.push({ date: date, count: countsByDate[date] })
-  );
+  last7Dates.forEach((date) => {
+    const count = countsByDate[date];
+    const percentage = Math.floor((count * 100) / habitsCount);
+    stats.push({ date: date, count: count, percentage: percentage });
+  });
 
   return stats;
 }

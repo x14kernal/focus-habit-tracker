@@ -1,11 +1,22 @@
 import { useState } from 'react';
-import { useHabits } from '../hooks/useHabits';
 import HabitItem from './HabitItem';
+import type { Habit } from '../types/habit';
 
-export default function HabitList() {
-  const { state, addHabit, removeHabit, toggleHabit } = useHabits();
+type Props = {
+  habits: Habit[];
+  addHabit: (name: string) => void;
+  toggleHabit: (id: string) => void;
+  removeHabit: (id: string) => void;
+};
+
+export default function HabitList({
+  habits,
+  addHabit,
+  toggleHabit,
+  removeHabit,
+}: Props) {
   const [habitName, setHabitName] = useState('');
-  const hasHabits = state.habits.length > 0;
+  const hasHabits = habits.length > 0;
 
   function submitHabit() {
     if (habitName === '') return;
@@ -19,10 +30,10 @@ export default function HabitList() {
         Today's Habits
       </h3>
 
-      <div className="max-h-120 h-120 overflow-y-auto">
+      <div className="max-h-72 h-72 overflow-y-auto">
         {hasHabits ? (
           <ul className="">
-            {state.habits.map((habit) => (
+            {habits.map((habit) => (
               <HabitItem
                 key={habit.id}
                 habit={habit}

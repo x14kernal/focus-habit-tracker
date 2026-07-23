@@ -2,17 +2,13 @@ import { Trash2 } from 'lucide-react';
 import type { Habit } from '../types/habit';
 import { calculateStreak, isDoneToday } from '../utils/helpers';
 
-type HabitItemProps = {
+type Props = {
   habit: Habit;
   onRemove: (id: string) => void;
   onToggle: (id: string) => void;
 };
 
-export default function HabitItem({
-  habit,
-  onRemove,
-  onToggle,
-}: HabitItemProps) {
+export default function HabitItem({ habit, onRemove, onToggle }: Props) {
   const isDone = isDoneToday(habit.completedDates);
   return (
     <li
