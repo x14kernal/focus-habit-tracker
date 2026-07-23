@@ -18,12 +18,12 @@ export default function FocusTimer() {
   const offset = circumference - (progress / 100) * circumference;
 
   return (
-    <section className="w-full flex flex-col justify-center gap-1 rounded-2xl overflow-hidden shadow-md  bg-white">
+    <section className="w-full flex flex-col justify-center rounded-2xl overflow-hidden shadow-md  bg-white">
       <h3 className=" text-gray-900 p-4 border-b font-bold border-gray-200 border-grady-300">
         Focus Timer
       </h3>
 
-      <div className="flex flex-col items-center p-10 justify-center gap-6">
+      <div className="flex flex-col  h-91 items-center p-10 justify-center gap-6">
         <div className="relative w-56 h-56 border-6 border-gray-200 flex flex-col items-center justify-center rounded-full">
           <svg className="w-58 h-58 absolute rounded-full -inset-2">
             <circle
