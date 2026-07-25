@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTimer } from '../hooks/useTimer';
 import { fromSecToMin } from '../utils/helpers';
+import Card from './Card';
 
 const duration = 1500;
 export default function FocusTimer() {
@@ -18,52 +19,16 @@ export default function FocusTimer() {
   const offset = circumference - (progress / 100) * circumference;
 
   return (
-    <section className="w-full flex flex-col justify-center gap-1 rounded-2xl overflow-hidden shadow-md  bg-white">
-      <h3 className=" text-gray-900 p-4 border-b font-bold border-gray-200 border-grady-300">
-        Focus Timer
-      </h3>
-
-      <div className="flex flex-col items-center p-10 justify-center gap-6">
-        <div className="relative w-56 h-56 border-6 border-gray-200 flex flex-col items-center justify-center rounded-full">
+    <Card title="Focus Timer">
+      <div className="flex flex-col  h-91 items-center p-10 justify-center gap-6">
+        <div className="relative w-56 h-56 border-6 border-stone-300 dark:border-stone-500 flex flex-col items-center justify-center rounded-full">
           <svg className="w-58 h-58 absolute rounded-full -inset-2">
             <circle
               cx="110"
               cy="115"
               r={radius}
               fill="none"
-              stroke="hsl(27, 97%, 85%)"
-              strokeWidth="6"
-              strokeDasharray={progress > 0 ? circumference + 8 : circumference}
-              strokeDashoffset={offset}
-              transform="rotate(-90 112 113)"
-              style={{
-                transition: 'stroke-dashoffset 0.3s ease-out',
-              }}
-              strokeLinecap="round"
-            />
-
-            <circle
-              cx="110"
-              cy="115"
-              r={radius}
-              fill="none"
-              stroke="hsl(27, 97%, 75%)"
-              strokeWidth="7"
-              strokeDasharray={progress > 0 ? circumference + 5 : circumference}
-              strokeDashoffset={offset}
-              transform="rotate(-90 112 113)"
-              style={{
-                transition: 'stroke-dashoffset 0.5s ease-in',
-              }}
-              strokeLinecap="round"
-            />
-
-            <circle
-              cx="110"
-              cy="115"
-              r={radius}
-              fill="none"
-              stroke="hsl(27, 96%, 70%)"
+              stroke="oklch(0.852 0.199 91.936)"
               strokeWidth="8"
               strokeDasharray={progress > 0 ? circumference : circumference}
               strokeDashoffset={offset}
@@ -74,12 +39,13 @@ export default function FocusTimer() {
               strokeLinecap="round"
             />
           </svg>
-          <span className="text-6xl font-bold pb-2">
+
+          <span className="text-6xl font-bold pb-2 text-stone-800 dark:text-stone-200">
             {fromSecToMin(timeLeft)}
           </span>
-          <span className="text-sm font-semibold text-gray-500">
+          <span className="text-md font-semibold text-stone-400">
             completed:{' '}
-            <span className="text-green-800 font-bold">
+            <span className="text-stone-800 dark:text-stone-200 font-bold">
               {completedSessions}
             </span>
           </span>
@@ -111,10 +77,6 @@ export default function FocusTimer() {
           </button>
         </div>
       </div>
-
-      <div>
-        <div className="flex items-center justify-center"></div>
-      </div>
-    </section>
+    </Card>
   );
 }

@@ -12,3 +12,9 @@ export function getPreviousDay(date: string) {
 export function formatDate(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
+
+// to format date into 'Jul 14'
+export function formatInMonthDay(date: string): string {
+  const d = new Date(date);
+  return `${d.toLocaleDateString('en-US', { month: 'short' })} ${d.getDate()}`;
+}
