@@ -6,7 +6,7 @@ export default function Chart({ stats }: { stats: StatItem[] }) {
 
   return (
     <div className="w-full h-80">
-      <div className="flex h-full p-8 pb-0 bg-red-50 border-b-2 border-b-amber-400">
+      <div className="flex h-full p-8 pb-0 border-b-2 border-b-amber-400">
         <div className="w-full">
           <PlotArea stats={stats} />
           <LabelsRow labels={dates} />
@@ -18,7 +18,7 @@ export default function Chart({ stats }: { stats: StatItem[] }) {
 
 function PlotArea({ stats }: { stats: StatItem[] }) {
   return (
-    <div className="flex gap-1 justify-around items-end h-full p-8 pb-0 bg-red-50">
+    <div className="flex gap-1 justify-around items-end h-full p-8 pb-0">
       {stats.map((item) => (
         <Bar key={item.date} statItem={item} />
       ))}
