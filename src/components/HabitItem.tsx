@@ -30,7 +30,9 @@ export default function HabitItem({ habit, onRemove, onToggle }: Props) {
               </span>
             )}
           </div>
-          <span className={`text-sm ${isDone ? 'font-bold' : 'font-semibold'}`}>
+          <span
+            className={`text-sm capitalize ${isDone ? 'font-bold' : 'font-semibold'}`}
+          >
             {habit.name}
           </span>
         </div>
