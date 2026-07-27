@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-type Theme = 'dark' | 'light';
+export type Theme = 'dark' | 'light';
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -8,8 +8,8 @@ export function useTheme() {
     return stored === 'light' || stored === 'dark' ? stored : 'light';
   });
 
-  function toggleTheme() {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  function updateTheme(val: Theme) {
+    setTheme(val);
   }
 
   useEffect(() => {
@@ -18,5 +18,5 @@ export function useTheme() {
     else document.documentElement.classList.remove('dark');
   }, [theme]);
 
-  return { theme, toggleTheme };
+  return { theme, updateTheme };
 }

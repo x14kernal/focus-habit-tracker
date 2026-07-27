@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { useTimer } from '../hooks/useTimer';
 import { fromSecToMin } from '../utils/helpers';
 import Card from './Card';
+import { useTimerSettings } from '../hooks/useTimerSettings';
 
-const duration = 1500;
 export default function FocusTimer() {
-  const { isRunning, timeLeft, reset, start, resume, pause } =
-    useTimer(duration);
   const [completedSessions, setCompletedSessions] = useState(0);
+  const { timerDuration } = useTimerSettings(); // should be in seconds
+  const timerDurationInSec = timerDuration * 60;
+  const { isRunning, timeLeft, reset, start, resume, pause } =
+    useTimer(timerDurationInSec);
 
   useEffect(() => {
     if (timeLeft === 0) setCompletedSessions((prev) => prev + 1);
@@ -15,7 +17,7 @@ export default function FocusTimer() {
 
   const radius = 110;
   const circumference = 2 * Math.PI * radius;
-  const progress = (100 * timeLeft) / duration;
+  const progress = (100 * timeLeft) / timerDurationInSec;
   const offset = circumference - (progress / 100) * circumference;
 
   return (
@@ -57,14 +59,14 @@ export default function FocusTimer() {
             onClick={() =>
               isRunning
                 ? pause()
-                : timeLeft === 0 || timeLeft === duration
+                : timeLeft === 0 || timeLeft === timerDurationInSec
                   ? start()
                   : resume()
             }
           >
             {isRunning
               ? 'Pause'
-              : timeLeft === 0 || timeLeft === duration
+              : timeLeft === 0 || timeLeft === timerDurationInSec
                 ? 'Start'
                 : 'Resume'}
           </button>

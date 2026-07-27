@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react';
+import { Check, Trash2 } from 'lucide-react';
 import type { Habit } from '../types/habit';
 import { calculateStreak, isDoneToday } from '../utils/helpers';
 
@@ -17,15 +17,20 @@ export default function HabitItem({ habit, onRemove, onToggle }: Props) {
     >
       <div className="flex items-center gap-4 flex-2">
         <div className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            checked={isDone}
-            className="appearance-none size-5 rounded-full border dark:border-stone-500 dark:checked:bg-stone-600 dark:checked:border-stone-300 border-stone-300 checked:bg-stone-400 checked:border-stone-500 cursor-pointer"
-            onChange={() => onToggle(habit.id)}
-          />
-          <span
-            className={`text-sm ${isDone ? 'font-black line-through decoration-6 dark:decoration-yellow-600/40 decoration-green-600/40' : 'font-bold'}`}
-          >
+          <div className="flex relative overflow-hidden">
+            <input
+              type="checkbox"
+              checked={isDone}
+              className="appearance-none size-6 rounded-full border dark:border-stone-500 dark:checked:bg-stone-600 dark:checked:border-stone-300 border-stone-300 checked:bg-stone-400 checked:border-stone-500 cursor-pointer"
+              onChange={() => onToggle(habit.id)}
+            />
+            {isDone && (
+              <span className="pointer-events-none absolute inset-0 flex items-center p-1  text-center justify-between bg-green-700 text-stone-50 rounded-full">
+                <Check className="size-6" />
+              </span>
+            )}
+          </div>
+          <span className={`text-sm ${isDone ? 'font-bold' : 'font-semibold'}`}>
             {habit.name}
           </span>
         </div>
