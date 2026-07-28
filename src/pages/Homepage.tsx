@@ -7,7 +7,7 @@ import { useHabits } from '../hooks/useHabits';
 export default function Homepage() {
   const { state, addHabit, removeHabit, toggleHabit } = useHabits();
   return (
-    <div className="grid grid-cols-12 items-start content-center gap-x-6 gap-y-12">
+    <div className="grid grid-cols-12 items-stretch content-center gap-x-6 gap-y-12">
       {/* Focus Timer */}
       <div className="col-span-5">
         <FocusTimer />
