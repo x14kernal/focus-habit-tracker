@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import HabitItem from './HabitItem';
-import { habitSchema, type Habit } from '../types/habit';
+import { createdHabitSchema, type Habit } from '../types/habit';
 import Card from './Card';
 import { X } from 'lucide-react';
 
@@ -25,7 +25,8 @@ export default function HabitList({
   function submitHabit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const res = habitSchema.safeParse({ name: habitName });
+    const res = createdHabitSchema.safeParse({ name: habitName });
+
     if (!res.success) {
       setError(res.error.issues[0].message);
       return;
@@ -49,20 +50,19 @@ export default function HabitList({
   return (
     <Card title="Today's Habits">
       <div className="max-h-74 h-74 overflow-y-auto">
+        {error && (
+          <li className="py-6 px-4 bg-rose-100 flex items-center justify-between gap-2">
+            <p className="text-rose-900 font-medium">{error}</p>
+            <button
+              onClick={() => setError('')}
+              className="border-2 border-rose-300 hover:border-rose-900 size-7 rounded-full flex flex-col items-center justify-center cursor-pointer"
+            >
+              <X className="p-0.5 text-rose-900" />
+            </button>
+          </li>
+        )}
         {hasHabits ? (
           <ul>
-            {error && (
-              <li className="py-6 px-4 bg-rose-100 flex items-center justify-between gap-2">
-                <p className="text-rose-900 font-medium">{error}</p>
-                <button
-                  onClick={() => setError('')}
-                  className="border-2 border-rose-300 hover:border-rose-900 size-7 rounded-full flex flex-col items-center justify-center cursor-pointer"
-                >
-                  <X className="p-0.5 text-rose-900" />
-                </button>
-              </li>
-            )}
-
             {habits.map((habit) => (
               <HabitItem
                 key={habit.id}

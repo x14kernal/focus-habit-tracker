@@ -1,10 +1,14 @@
 import { useEffect, useReducer } from 'react';
-import type { Habit } from '../types/habit';
+import { habitSchema, type Habit } from '../types/habit';
 import { getTodayDate } from '../utils/date';
+import { z } from 'zod';
 
 type State = {
   habits: Habit[];
 };
+const stateSchema = z.object({
+  habits: z.array(habitSchema),
+});
 
 type Action =
   | { type: 'ADD_HABIT'; payload: string }
@@ -40,128 +44,25 @@ function reducer(state: State, action: Action): State {
   }
 }
 
-const habits: Habit[] = [
-  {
-    id: '1',
-    name: 'Drink Water',
-    completedDates: [
-      '2026-07-10',
-      '2026-07-11',
-      '2026-07-12',
-      '2026-07-13',
-      '2026-07-14',
-      '2026-07-15',
-      '2026-07-16',
-    ],
-  },
-  {
-    id: '2',
-    name: 'Morning Exercise',
-    completedDates: [
-      '2026-07-11',
-      '2026-07-12',
-      '2026-07-13',
-      '2026-07-14',
-      '2026-07-15',
-    ],
-  },
-  {
-    id: '3',
-    name: 'Read 30 Minutes',
-    completedDates: [
-      '2026-07-09',
-      '2026-07-10',
-      '2026-07-11',
-      '2026-07-12',
-      '2026-07-13',
-      '2026-07-15',
-      '2026-07-16',
-    ],
-  },
-  {
-    id: '4',
-    name: 'Meditate',
-    completedDates: [
-      '2026-07-12',
-      '2026-07-13',
-      '2026-07-14',
-      '2026-07-15',
-      '2026-07-16',
-      '2026-07-17',
-    ],
-  },
-  {
-    id: '5',
-    name: 'Sleep Before 11 PM',
-    completedDates: [
-      '2026-07-08',
-      '2026-07-09',
-      '2026-07-10',
-      '2026-07-11',
-      '2026-07-18',
-      '2026-07-20',
-    ],
-  },
-  {
-    id: '6',
-    name: 'Journal',
-    completedDates: [
-      '2026-07-10',
-      '2026-07-18',
-      '2026-07-19',
-      '2026-07-20',
-      '2026-07-21',
-    ],
-  },
-  {
-    id: '7',
-    name: 'Practice Coding',
-    completedDates: [
-      '2026-07-11',
-      '2026-07-12',
-      '2026-07-13',
-      '2026-07-14',
-      '2026-07-15',
-      '2026-07-19',
-      '2026-07-20',
-    ],
-  },
-  {
-    id: '8',
-    name: 'Walk 10,000 Steps',
-    completedDates: [
-      '2026-07-09',
-      '2026-07-10',
-      '2026-07-18',
-      '2026-07-19',
-      '2026-07-20',
-    ],
-  },
-  {
-    id: '9',
-    name: 'Study a New Language',
-    completedDates: ['2026-07-13', '2026-07-14', '2026-07-15', '2026-07-16'],
-  },
-  {
-    id: '10',
-    name: 'No Sugary Drinks',
-    completedDates: [
-      '2026-07-08',
-      '2026-07-09',
-      '2026-07-10',
-      '2026-07-11',
-      '2026-07-12',
-      '2026-07-19',
-      '2026-07-20',
-      '2026-07-21',
-    ],
-  },
-];
-
 export function useHabits() {
   const [state, dispatch] = useReducer(reducer, {}, () => {
-    const storedState = window.localStorage.getItem('FHT-APP');
-    return storedState ? JSON.parse(storedState) : { habits: habits };
+    try {
+      const raw = localStorage.getItem('habits');
+      if (!raw) return { habits: [] };
+
+      const parsed = JSON.parse(raw);
+      const res = stateSchema.safeParse(parsed);
+
+      if (!res.success) {
+        console.error(res.error);
+        return { habits: [] };
+      }
+
+      return res.data;
+    } catch (error) {
+      console.error(error);
+      return { habits: [] };
+    }
   });
 
   function addHabit(name: string) {
@@ -175,15 +76,19 @@ export function useHabits() {
   }
 
   useEffect(() => {
-    window.localStorage.setItem('FHT-APP', JSON.stringify(state));
+    try {
+      localStorage.setItem('habits', JSON.stringify(state));
+    } catch (error) {
+      console.error(error);
+    }
   }, [state]);
 
   return { state, addHabit, toggleHabit, removeHabit };
 }
 
-function toggleHabitCompletion(habitsList: Habit[], habitId: string): Habit[] {
+function toggleHabitCompletion(habits: Habit[], habitId: string): Habit[] {
   const todayDate = getTodayDate();
-  return habitsList.map((habit) => {
+  return habits.map((habit) => {
     if (habit.id !== habitId) return habit;
 
     const completed = habit.completedDates.includes(todayDate);
