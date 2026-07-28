@@ -17,11 +17,11 @@ export default function HabitItem({ habit, onRemove, onToggle }: Props) {
     >
       <div className="flex items-center gap-4 flex-2">
         <div className="flex items-center gap-2">
-          <div className="flex relative overflow-hidden">
+          <div className="flex relative">
             <input
               type="checkbox"
               checked={isDone}
-              className="appearance-none size-6 rounded-full border dark:border-stone-500 dark:checked:bg-stone-600 dark:checked:border-stone-300 border-stone-300 checked:bg-stone-400 checked:border-stone-500 cursor-pointer"
+              className="appearance-none size-6 rounded-full border dark:border-stone-500 dark:checked:bg-stone-600 dark:checked:border-stone-300 border-stone-300 checked:bg-stone-400 checked:border-stone-500 cursor-pointer outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500"
               onChange={() => onToggle(habit.id)}
             />
             {isDone && (
@@ -49,7 +49,7 @@ export default function HabitItem({ habit, onRemove, onToggle }: Props) {
 
       <div className="flex items-center justify-end gap-3 flex-1">
         <button
-          className="cursor-pointer text-red-500 dark:text-red-300"
+          className="cursor-pointer text-red-500 dark:text-red-300 outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500"
           onClick={() => onRemove(habit.id)}
         >
           <Trash2 size={20} />

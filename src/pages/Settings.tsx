@@ -64,7 +64,7 @@ function DurationOption({
   return (
     <button
       className={[
-        'relative col-span-2 flex flex-col items-center justify-center gap-1 w-44 h-22 rounded-2xl cursor-pointer',
+        'relative col-span-2 flex flex-col items-center justify-center gap-1 w-44 h-22 rounded-2xl cursor-pointer outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500',
         isSelected
           ? 'bg-stone-800 dark:bg-stone-200 text-stone-50 dark:text-stone-950'
           : 'bg-stone-500 dark:bg-stone-400 text-stone-100 dark:text-stone-900',
@@ -96,7 +96,7 @@ function ThemeOption({
   return (
     <button
       className={[
-        'relative col-span-2 flex flex-col items-center justify-center gap-1 w-40 h-18 rounded-2xl cursor-pointer',
+        'relative col-span-2 flex flex-col items-center justify-center gap-1 w-40 h-18 rounded-2xl cursor-pointer outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500',
         isSelected
           ? 'bg-stone-800 dark:bg-stone-200 text-stone-50 dark:text-stone-950'
           : 'bg-stone-500 dark:bg-stone-400 text-stone-100 dark:text-stone-900',

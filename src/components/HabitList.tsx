@@ -22,7 +22,9 @@ export default function HabitList({
 
   const hasHabits = habits.length > 0;
 
-  function submitHabit() {
+  function submitHabit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
     const res = habitSchema.safeParse({ name: habitName });
     if (!res.success) {
       setError(res.error.issues[0].message);
@@ -46,7 +48,7 @@ export default function HabitList({
 
   return (
     <Card title="Today's Habits">
-      <div className="max-h-72 h-72 overflow-y-auto">
+      <div className="max-h-74 h-74 overflow-y-auto">
         {hasHabits ? (
           <ul>
             {error && (
@@ -77,24 +79,32 @@ export default function HabitList({
         )}
       </div>
 
-      <div className="flex flex-col">
-        <div className="flex items-center justify-between gap-4 p-4">
-          <input
-            type="text"
-            name="habit-name"
-            id="habit-name"
-            className="border border-stone-200 dark:border-stone-700 shadow shadow-stone-200 dark:shadow-stone-950 flex-1 p-2 rounded-xl"
-            placeholder='e.g. "Reading"'
-            value={habitName}
-            onChange={(e) => setHabitName(e.target.value)}
-          />
+      <div className="border-t-2 border-stone-300 dark:border-stone-600">
+        <form
+          onSubmit={(e) => submitHabit(e)}
+          className="flex items-end justify-between gap-4 p-4"
+        >
+          <div className="flex flex-col gap-2 flex-1">
+            <label htmlFor="habit-name" className="pl-1 text-xs font-semibold">
+              Habit Name
+            </label>
+            <input
+              type="text"
+              name="habit-name"
+              id="habit-name"
+              className="border border-stone-200 dark:border-stone-700 shadow shadow-stone-200 dark:shadow-stone-950 flex-1 p-2 rounded-xl outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500"
+              placeholder='e.g. "Reading"'
+              value={habitName}
+              onChange={(e) => setHabitName(e.target.value)}
+            />
+          </div>
           <button
-            className="border border-stone-700 py-2 px-3 rounded-xl cursor-pointer bg-stone-600 hover:bg-stone-700 text-stone-50 dark:bg-stone-200 dark:text-stone-700 dark:hover:bg-stone-300 font-bold"
-            onClick={submitHabit}
+            type="submit"
+            className="border border-stone-700 py-2 px-3 rounded-xl cursor-pointer bg-stone-600 hover:bg-stone-700 text-stone-50 dark:bg-stone-200 dark:text-stone-700 dark:hover:bg-stone-300 font-bold outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500"
           >
             Add Habit
           </button>
-        </div>
+        </form>
       </div>
     </Card>
   );

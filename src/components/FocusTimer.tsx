@@ -55,7 +55,7 @@ export default function FocusTimer() {
 
         <div className="flex items-center gap-2">
           <button
-            className="bg-amber-300 text-amber-950 font-semibold px-4 py-1 rounded cursor-pointer"
+            className="bg-amber-300 text-amber-950 font-semibold px-4 py-1 rounded cursor-pointer outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500"
             onClick={() =>
               isRunning
                 ? pause()
@@ -72,7 +72,7 @@ export default function FocusTimer() {
           </button>
 
           <button
-            className="bg-red-300 text-red-950 font-semibold px-4 py-1 rounded cursor-pointer"
+            className="bg-red-300 text-red-950 py-1 font-semibold px-4 rounded cursor-pointer outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500"
             onClick={reset}
           >
             Reset
