@@ -15,7 +15,7 @@ export default function HabitItem({ habit, onRemove, onToggle }: Props) {
       className="py-6 px-4 border-b text-stone-700 dark:text-stone-300 border-stone-200 dark:border-stone-700 flex items-center justify-between gap-2"
       key={habit.id}
     >
-      <div className="flex items-center gap-4 flex-2">
+      <div className="flex items-center gap-2 sm:gap-4">
         <div className="flex items-center gap-2">
           <div className="flex relative">
             <input
@@ -31,7 +31,7 @@ export default function HabitItem({ habit, onRemove, onToggle }: Props) {
             )}
           </div>
           <span
-            className={`text-sm capitalize ${isDone ? 'font-bold' : 'font-semibold'}`}
+            className={`text-xs sm:text-sm capitalize ${isDone ? 'font-bold' : 'font-semibold'}`}
           >
             {habit.name}
           </span>

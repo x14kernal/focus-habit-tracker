@@ -12,7 +12,7 @@ export default function StatsPanel({ habits }: Props) {
 
   return (
     <Card title="Last 7 Days Stats">
-      <div className="pb-8">
+      <div className="pb-8d">
         <Chart stats={stats} />
       </div>
     </Card>

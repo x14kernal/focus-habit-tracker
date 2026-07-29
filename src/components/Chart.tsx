@@ -5,10 +5,11 @@ export default function Chart({ stats }: { stats: StatItem[] }) {
   const dates = stats.map((item) => item.date);
 
   return (
-    <div className="w-full h-80">
-      <div className="flex h-full p-8 pb-0 border-b-2 border-b-amber-400">
-        <div className="w-full">
+    <div className="w-full h-90 slef-center bg-ambder-200">
+      <div className="flex h-full">
+        <div className="w-full flex flex-col  justify-between">
           <PlotArea stats={stats} />
+          <div className="w-full h-0.5 bg-stone-400"></div>
           <LabelsRow labels={dates} />
         </div>
       </div>
@@ -18,7 +19,7 @@ export default function Chart({ stats }: { stats: StatItem[] }) {
 
 function PlotArea({ stats }: { stats: StatItem[] }) {
   return (
-    <div className="flex gap-1 justify-around items-end h-full p-8 pb-0">
+    <div className="flex gap-0.5 sm:gap-1 justify-around items-end h-full p-4 sm:p-8 pb-0 sm:pb-0">
       {stats.map((item) => (
         <Bar key={item.date} statItem={item} />
       ))}
@@ -27,9 +28,9 @@ function PlotArea({ stats }: { stats: StatItem[] }) {
 }
 function LabelsRow({ labels }: { labels: string[] }) {
   return (
-    <div className="flex gap-1 justify-around px-8 py-1 items-center">
+    <div className="flex sm:gap-1 justify-around px-2 sm:px-8 py-1 items-center">
       {labels.map((label) => (
-        <span key={label} className="text-xs font-semibold p-1">
+        <span key={label} className="text-xs sm:font-semibold p-1">
           {formatInMonthDay(label)}
         </span>
       ))}

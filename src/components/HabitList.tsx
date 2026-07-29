@@ -82,7 +82,7 @@ export default function HabitList({
       <div className="border-t-2 border-stone-300 dark:border-stone-600">
         <form
           onSubmit={(e) => submitHabit(e)}
-          className="flex items-end justify-between gap-4 p-4"
+          className="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-4 p-4"
         >
           <div className="flex flex-col gap-2 flex-1">
             <label htmlFor="habit-name" className="pl-1 text-xs font-semibold">
@@ -92,7 +92,7 @@ export default function HabitList({
               type="text"
               name="habit-name"
               id="habit-name"
-              className="border border-stone-200 dark:border-stone-700 shadow shadow-stone-200 dark:shadow-stone-950 flex-1 p-2 rounded-xl outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500"
+              className="border border-stone-400 dark:border-stone-700 shadow shadow-stone-200 dark:shadow-stone-950 flex-1 px-1.5 py-3 sm:px-3 rounded sm:rounded-xl outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500"
               placeholder='e.g. "Reading"'
               value={habitName}
               onChange={(e) => setHabitName(e.target.value)}
@@ -100,7 +100,7 @@ export default function HabitList({
           </div>
           <button
             type="submit"
-            className="border border-stone-700 py-2 px-3 rounded-xl cursor-pointer bg-stone-600 hover:bg-stone-700 text-stone-50 dark:bg-stone-200 dark:text-stone-700 dark:hover:bg-stone-300 font-bold outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500"
+            className="border border-stone-700 text-xs sm:text-md font-medium py-3 px-1.5 sm:px-3 rounded sm:rounded-xl cursor-pointer bg-stone-600 hover:bg-stone-700 text-stone-50 dark:bg-stone-200 dark:text-stone-700 dark:hover:bg-stone-300 sm:font-bold outline-none focus-visible:ring-2 ring-offset-3 ring-offset-stone-100 dark:ring-offset-stone-950 ring-indigo-500"
           >
             Add Habit
           </button>
